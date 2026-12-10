@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n\\ge 1$ be integers. The rectangular grid $G_{m,n}$ has vertices $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, joined to their horizontal and vertical neighbours.",
+      "id": "positive-rectangular-grid",
+      "lean_fragment": "\n/-- Gupta's inequality (4) for every integer 1-Lipschitz function on a positive rectangular grid. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantifier ranges over all functions satisfying the edge bounds, regardless of whether $\\phi$ can be realised as half the difference of two Miura-ori height functions.",
+      "id": "universal-integer-functions",
+      "lean_fragment": "\n/-- Gupta's inequality (4) for every integer 1-Lipschitz function on a positive rectangular grid. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $\\phi$ with $|\\phi(u)-\\phi(v)|\\le 1$ on each edge $uv$.",
+      "id": "unit-edge-bound",
+      "lean_fragment": "/-- Gupta's inequality (4) for every integer 1-Lipschitz function on a positive rectangular grid. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_{v\\in V(G_{m,n})}|\\phi(v)-K|,",
+      "id": "integer-centred-vertex-dispersion",
+      "lean_fragment": "/-- Median dispersion of an integer-valued function on a rectangular grid. -/\nnoncomputable def guptaGridDispersion {m n : ℕ} (φ : Fin m × Fin n → ℤ) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n |(i+j)-K|.",
+      "id": "one-based-antidiagonal-dispersion",
+      "lean_fragment": "\n/-- Median dispersion of the antidiagonal coordinate sum with one-based indices. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $\\operatorname{disp}(\\phi)\\le D(m,n)$ for every $\\phi$",
+      "id": "upper-bound-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afe3a6d457e35f1a9052833d94d2835223504250",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes inequality (4) on every positive rectangle by comparing the integer-centred median dispersion with that of the coordinate sum.",
+      "credit": "Chakshu Gupta poses the general inequality in arXiv:2606.22614v2, proves the two-row case for n ≥ 2 in Proposition 4.3 and reports finite checks. TrureTuring supplies the complete Lean result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Gupta reduces the missing diameter upper bound for rectangular Miura-ori to a sharp dispersion bound for arbitrary integer 1-Lipschitz functions on the grid.",
+      "statement": "Let $m,n\\ge 1$ be integers. The rectangular grid $G_{m,n}$ has vertices $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, joined to their horizontal and vertical neighbours. For an integer-valued function $\\phi$ on the vertices, set\n$$\n\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_{v\\in V(G_{m,n})}|\\phi(v)-K|,\n\\qquad\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n |(i+j)-K|.\n$$\nShow that $\\operatorname{disp}(\\phi)\\le D(m,n)$ for every $\\phi$ with $|\\phi(u)-\\phi(v)|\\le 1$ on each edge $uv$.",
+      "title": "Gupta’s Rectangular Grid Dispersion Inequality (4)"
+    },
+    "zh": {
+      "contribution": "目标形式化式 (4)。对每个正尺寸矩形，把任意合格函数的整数中心中位数离差与坐标和函数的离差比较。",
+      "credit": "Chakshu Gupta 在 arXiv:2606.22614v2 提出一般不等式，在命题 4.3 证明 n ≥ 2 的两行情形并报告有限枚举。TrureTuring 的完整 Lean 证明固定在提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Gupta 将矩形 Miura-ori 翻转图直径的上界归约为网格上整数值 1-Lipschitz 函数的锐利离差上界。",
+      "statement": "设 $m,n\\ge 1$ 为整数。矩形网格 $G_{m,n}$ 的顶点为满足 $1\\le i\\le m$、$1\\le j\\le n$ 的 $(i,j)$，每个顶点与其水平和竖直的邻点相连。对网格顶点上的整数值函数 $\\phi$，定义\n$$\n\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_{v\\in V(G_{m,n})}|\\phi(v)-K|,\n\\qquad\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n |(i+j)-K|.\n$$\n证明对每个在所有边 $uv$ 上满足 $|\\phi(u)-\\phi(v)|\\le 1$ 的函数 $\\phi$，都有 $\\operatorname{disp}(\\phi)\\le D(m,n)$。",
+      "title": "Gupta 的矩形网格离差不等式 (4)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063052-F606-GuptaRectangularGridDispersionInequality4",
+  "review_scope": {
+    "boundary_cases": "One-row and one-column rectangles reduce to a path. At 1 × 1 both minimum costs are zero, and the edge condition holds for every integer function.",
+    "correspondence": {
+      "conclusion": "For each admissible function, its dispersion is at most the reference value D(m,n). The coordinate-sum function attains the bound as described in §4, p. 16.",
+      "correspondence": "The index map (i,j) ↦ (i−1,j−1) preserves adjacency and vertex multiplicities. At each centre, natAbs gives the source absolute deviations, and adding one to each Fin index gives the source coordinate sum.",
+      "definitions": "Section 2 identifies the rectangular path-product grid. Section 4 gives the two integer-centred cost minima. The Lean natural-valued infima are minima of nonempty ranges.",
+      "hypotheses": "Both dimensions are positive. The function maps grid vertices to integers, with absolute differences at most one on every horizontal or vertical edge.",
+      "reviewer": "site-review-Cm4pXfcPzDBM-YqGwz7WKQoQxVNsrDRAbJknsCwGlcU",
+      "scope": "This target is inequality (4) for all positive rectangles. The flip-graph diameter equality follows when combined with the paper’s reductions. The abstract chain conjecture, band comparison and degree counts have distinct statements.",
+      "source_statement": "The paragraph introducing (4) on p. 14 bounds the maximum dispersion over integer 1-Lipschitz grid functions, including functions outside the realisable subset."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its finite paths, graph product, finite sums and natural infimum. The proposed proof imports the fixed TrureTuring result. The origami application uses Theorem 4.1 and Proposition 4.2 of the paper.",
+    "domains": "The dimensions are positive naturals, the vertices are Fin m × Fin n, the function values and centres are integers, and the finite sums and minima are natural-valued.",
+    "nonvacuity": "Each positive rectangle has a vertex and admits both constant functions and the coordinate-sum witness. Each integer-centre cost range contains the value at centre zero and has an attained least value.",
+    "preparer": "site-publication-afe3a6d457e35f1a9052833d94d2835223504250",
+    "reviewer": "site-review-Cm4pXfcPzDBM-YqGwz7WKQoQxVNsrDRAbJknsCwGlcU",
+    "source_sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977",
+    "target_digest": "f5f61ea52c6f91780a05c565bbae5c2e8ee944e78d2e512664bb057f92280f07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "§4, inequality (4), p. 14. The grid is defined in §2, p. 2, median dispersion before (3), and D(m,n) in Theorem 4.1, both on p. 13.",
+    "path": "README.md",
+    "prior_credit": "Chakshu Gupta proves the two-row case in Proposition 4.3, pp. 14–15, and records finite checks for larger grids on p. 15. TrureTuring proves inequality (4) for all positive rectangles in D5.S3.Combinatorics.Geometry.GuptaMiuraGridDispersion.result.",
+    "revision": "afe3a6d457e35f1a9052833d94d2835223504250",
+    "sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977"
+  },
+  "source_digest": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977",
+  "sources": {
+    "README.md": {
+      "sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped BigOperators\n\n/-- Median dispersion of an integer-valued function on a rectangular grid. -/\nnoncomputable def guptaGridDispersion {m n : ℕ} (φ : Fin m × Fin n → ℤ) : ℕ :=\n  sInf (Set.range fun K : ℤ => ∑ v, (φ v - K).natAbs)\n\n/-- Median dispersion of the antidiagonal coordinate sum with one-based indices. -/\nnoncomputable def guptaGridAntidiagonalDispersion (m n : ℕ) : ℕ :=\n  sInf (Set.range fun K : ℤ =>\n    ∑ i : Fin m, ∑ j : Fin n, (((i : ℤ) + 1) + ((j : ℤ) + 1) - K).natAbs)\n\n/-- Gupta's inequality (4) for every integer 1-Lipschitz function on a positive rectangular grid. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n → ∀ (φ : Fin m × Fin n → ℤ),\n    (∀ u v, (pathGraph m □ pathGraph n).Adj u v → |φ u - φ v| ≤ 1) →\n      guptaGridDispersion φ ≤ guptaGridAntidiagonalDispersion m n\n",
+    "state": "preparing",
+    "target_digest": "f5f61ea52c6f91780a05c565bbae5c2e8ee944e78d2e512664bb057f92280f07"
+  },
+  "target_id": "proposition"
+}

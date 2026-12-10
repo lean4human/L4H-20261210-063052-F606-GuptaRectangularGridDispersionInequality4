@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When exactly one dimension is one, the product is a path in the other coordinate. At 1 × 1 it has a single vertex and an empty edge set.",
+      "clause": "positive-rectangular-grid",
+      "conclusion": "The correspondence gives the same vertices and edges for both the Lipschitz test and the vertex sum in the requested dispersion bound.",
+      "definitions": "A source vertex (i,j) corresponds to (i−1,j−1) in Fin m × Fin n. The Cartesian product of path graphs steps by one in one coordinate while fixing the other.",
+      "dependencies": "The graph uses the Mathlib finite path graphs and their Cartesian product. The frozen manuscript identifies the edges by horizontal and vertical neighbours.",
+      "hypotheses": "Lean 0 < m and 0 < n give precisely the two lower bounds m,n ≥ 1 stated in the manuscript. The domain uses integer grid coordinates.",
+      "nonvacuity": "Positive m and n give a vertex, with source coordinates (1,1). For each such grid a constant integer function satisfies every edge bound.",
+      "quantifiers": "The target universally binds m and n as natural numbers. The two strict positivity premises select every pair of positive integer dimensions in the frozen statement.",
+      "scope_and_credit": "Gupta defines the grid in §2, p. 2 and identifies the positive rectangle domain in Theorem 4.1, p. 13. The Lean finite-index representation describes that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function binder includes arbitrary constant shifts and functions taking negative values. A one-vertex grid accepts every integer value.",
+      "clause": "universal-integer-functions",
+      "conclusion": "Each such function has dispersion bounded by the same D(m,n), so the universal statement includes the realisable functions from the diameter reduction.",
+      "definitions": "The variable φ models the source integer grid function in (4). Gupta uses half-height differences to define the realisable subset in Proposition 4.2.",
+      "dependencies": "The bound uses only the function type and the edge predicate. Proposition 4.2 explains the external diameter application of this larger class.",
+      "hypotheses": "The positivity premises govern the dimensions. The adjacent-difference predicate is the sole restriction on the integer function.",
+      "nonvacuity": "On each grid the constant zero function qualifies, and the coordinate-sum function also qualifies and reaches the reference dispersion.",
+      "quantifiers": "For each choice of positive dimensions, Lean binds every function from the entire finite vertex set into the integers.",
+      "scope_and_credit": "Gupta explicitly says realisable or not before (4), p. 14. TrureTuring formalizes the universal grid-function inequality at the pinned declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a one-row or one-column grid only edges along the surviving path impose a condition. In a singleton grid every function satisfies it.",
+      "clause": "unit-edge-bound",
+      "conclusion": "This edge condition supplies exactly the hypothesis for comparing the vertex dispersion to the antidiagonal dispersion.",
+      "definitions": "The Lean absolute value acts on the integer difference of the two function values. Reversing the edge orientation preserves its magnitude.",
+      "dependencies": "The predicate uses adjacency of pathGraph m □ pathGraph n and integer subtraction, absolute value and order from Mathlib.",
+      "hypotheses": "For an adjacent pair, the allowed differences are −1, 0 and 1. The weak inequality preserves the Lipschitz requirement in (4).",
+      "nonvacuity": "A constant function has zero difference on every edge, while the coordinate-sum function attains magnitude one on each existing edge.",
+      "quantifiers": "The inner universal binder ranges over all ordered pairs of vertices. The adjacency implication checks every edge and both orientations.",
+      "scope_and_credit": "Gupta specifies the grid edges in §2 and uses the unit Lipschitz bound for all integer grid functions in the paragraph leading to (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one vertex the centre can be chosen as that vertex value, giving zero. A grid of any positive dimension can have ties between centres.",
+      "clause": "integer-centred-vertex-dispersion",
+      "conclusion": "The infimum of the nonempty range of costs in ℕ is its least element, giving the attained minimum over integer centres used in the manuscript.",
+      "definitions": "Lean natAbs returns the nonnegative integer magnitude as a natural number, giving the same values as the absolute deviations in the source sum.",
+      "dependencies": "The definition uses the finite Fintype sum, integer natAbs, Set.range and the natural-number infimum, with all centres still in ℤ.",
+      "hypotheses": "The grid is finite and φ is integer-valued, so each centre yields a finite natural-valued cost. The integer centre zero is available.",
+      "nonvacuity": "Every integer function has a cost at K = 0. Well-ordering of the natural costs supplies a minimizing value and membership in the range supplies a centre.",
+      "quantifiers": "The definition considers all integer centres K. For each fixed centre the finite sum visits every vertex exactly once.",
+      "scope_and_credit": "Gupta introduces this median dispersion before (3), p. 13. The same cost and integer centre domain occur in the fixed upstream disp definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one dimension is one, the corresponding finite sum has one term. At 1 × 1 the sole source coordinate sum is two and its minimum deviation is zero.",
+      "clause": "one-based-antidiagonal-dispersion",
+      "conclusion": "The natural infimum of this nonempty cost range is the same D(m,n) used on the right side of inequality (4).",
+      "definitions": "Casting each Fin index to ℤ and adding one gives the source indices. Their sum yields a(i,j)=i+j in source coordinates.",
+      "dependencies": "The definition uses two finite sums, one-based integer index conversions, natAbs and the infimum of a nonempty set of natural-number costs.",
+      "hypotheses": "Both dimensions lie in the positive domain. Each centre is an integer and each deviation contributes its nonnegative magnitude.",
+      "nonvacuity": "The centre zero gives a finite initial cost. The reference function a is an admissible integer function because each grid edge changes its value by one.",
+      "quantifiers": "For every pair of positive dimensions, the two sums run over the complete row and column ranges and the minimization runs over all integers.",
+      "scope_and_credit": "Theorem 4.1 defines D(m,n) and §4, p. 16 identifies the antidiagonal function and its dispersion. The Lean definition matches the fixed upstream D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes singleton and one-dimensional rectangles, as well as the two-row case addressed in Proposition 4.3 for n ≥ 2.",
+      "clause": "upper-bound-direction",
+      "conclusion": "The direction is disp(φ) ≤ D(m,n). A bound for every admissible φ is equivalent to the maximum bound in (4), and a(i,j)=i+j attains it.",
+      "definitions": "The left term is the median dispersion of φ. The right term is the dispersion of the one-based coordinate-sum function.",
+      "dependencies": "The frozen goal uses its two dispersion definitions and the Mathlib grid. The origami diameter consequence additionally uses the paper’s Theorem 4.1 and Proposition 4.2.",
+      "hypotheses": "Both dimensions are positive and φ obeys the weak unit bound across each grid edge. Realisability is optional in the source and Lean.",
+      "nonvacuity": "The coordinate-sum function is admissible and gives equality by the definition of D(m,n), so the upper bound is attained on each positive grid.",
+      "quantifiers": "For all positive m and n and every integer 1-Lipschitz φ on the grid, the target compares the same two integer-centred minimum costs.",
+      "scope_and_credit": "Gupta poses (4), gives the two-row result and reports finite checks. The pinned TrureTuring result proves the full inequality. The abstract ν-chain conjecture is a separate assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "418296e32f910937b4e0aa53a298672451ace9f267949042afeba10d81da98c8",
+  "repository": "lean4human/L4H-20261210-063052-F606-GuptaRectangularGridDispersionInequality4",
+  "reviewer_operation": "site-review-Cm4pXfcPzDBM-YqGwz7WKQoQxVNsrDRAbJknsCwGlcU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause audit covers positive integer dimensions, one-based vertices and adjacency, the integer-function binder without a realisability restriction, the weak edge bound, both integer-centred finite sums, and the weak inequality in the correct direction. The paper’s maximum form and the target’s universal form express the same bound over the same class, which contains the coordinate-sum witness. The submitted English and Chinese statements preserve these clauses and the frozen README and Target agree.",
+  "source_digest": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977",
+  "target_id": "proposition"
+}
