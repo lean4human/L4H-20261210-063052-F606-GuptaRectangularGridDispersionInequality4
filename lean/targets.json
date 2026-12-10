@@ -24,6 +24,30 @@
           "value": "坐标和函数 $a(i,j)=i+j$ 达到此上界。结合定理 4.1 与命题 4.2，此不等式推出矩形 Miura-ori 翻转图的直径 $\\operatorname{diam}\\operatorname{OFG}(M_{m,n})=D(m,n)$。"
         }
       },
+      "review": {
+        "boundary_cases": "One-row and one-column rectangles reduce to a path. At 1 × 1 both minimum costs are zero, and the edge condition holds for every integer function.",
+        "correspondence": {
+          "conclusion": "For each admissible function, its dispersion is at most the reference value D(m,n). The coordinate-sum function attains the bound as described in §4, p. 16.",
+          "correspondence": "The index map (i,j) ↦ (i−1,j−1) preserves adjacency and vertex multiplicities. At each centre, natAbs gives the source absolute deviations, and adding one to each Fin index gives the source coordinate sum.",
+          "definitions": "Section 2 identifies the rectangular path-product grid. Section 4 gives the two integer-centred cost minima. The Lean natural-valued infima are minima of nonempty ranges.",
+          "hypotheses": "Both dimensions are positive. The function maps grid vertices to integers, with absolute differences at most one on every horizontal or vertical edge.",
+          "reviewer": "site-review-Cm4pXfcPzDBM-YqGwz7WKQoQxVNsrDRAbJknsCwGlcU",
+          "scope": "This target is inequality (4) for all positive rectangles. The flip-graph diameter equality follows when combined with the paper’s reductions. The abstract chain conjecture, band comparison and degree counts have distinct statements.",
+          "source_statement": "The paragraph introducing (4) on p. 14 bounds the maximum dispersion over integer 1-Lipschitz grid functions, including functions outside the realisable subset."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its finite paths, graph product, finite sums and natural infimum. The proposed proof imports the fixed TrureTuring result. The origami application uses Theorem 4.1 and Proposition 4.2 of the paper.",
+        "domains": "The dimensions are positive naturals, the vertices are Fin m × Fin n, the function values and centres are integers, and the finite sums and minima are natural-valued.",
+        "evidence": {
+          "audit_sha256": "7aa01cb9bfbff0d7d8d2a36cb2290107cb0d49d64e17f8224af3da919f16b176",
+          "owner_pull_request": 1,
+          "proposal_sha256": "418296e32f910937b4e0aa53a298672451ace9f267949042afeba10d81da98c8"
+        },
+        "nonvacuity": "Each positive rectangle has a vertex and admits both constant functions and the coordinate-sum witness. Each integer-centre cost range contains the value at centre zero and has an attained least value.",
+        "preparer": "site-publication-afe3a6d457e35f1a9052833d94d2835223504250",
+        "reviewer": "site-review-Cm4pXfcPzDBM-YqGwz7WKQoQxVNsrDRAbJknsCwGlcU",
+        "source_sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977",
+        "target_digest": "f5f61ea52c6f91780a05c565bbae5c2e8ee944e78d2e512664bb057f92280f07"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "afe3a6d457e35f1a9052833d94d2835223504250",
         "sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5f61ea52c6f91780a05c565bbae5c2e8ee944e78d2e512664bb057f92280f07"
     }
   }
