@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063052-F606-GuptaRectangularGridDispersionInequality4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m,n\\ge 1$ be integers. The rectangular grid $G_{m,n}$ has vertices $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, joined to their horizontal and vertical neighbours. For an integer-valued function $\\phi$ on the vertices, set\n$$\n\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_{v\\in V(G_{m,n})}|\\phi(v)-K|,\n\\qquad\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n |(i+j)-K|.\n$$\nShow that $\\operatorname{disp}(\\phi)\\le D(m,n)$ for every $\\phi$ with $|\\phi(u)-\\phi(v)|\\le 1$ on each edge $uv$.",
+          "title": "Gupta’s Rectangular Grid Dispersion Inequality (4)",
+          "value": "The coordinate-sum function $a(i,j)=i+j$ attains the bound. By Theorem 4.1 and Proposition 4.2, the inequality yields $\\operatorname{diam}\\operatorname{OFG}(M_{m,n})=D(m,n)$ for rectangular Miura-ori."
+        },
+        "zh": {
+          "statement": "设 $m,n\\ge 1$ 为整数。矩形网格 $G_{m,n}$ 的顶点为满足 $1\\le i\\le m$、$1\\le j\\le n$ 的 $(i,j)$，每个顶点与其水平和竖直的邻点相连。对网格顶点上的整数值函数 $\\phi$，定义\n$$\n\\operatorname{disp}(\\phi)=\\min_{K\\in\\mathbb Z}\\sum_{v\\in V(G_{m,n})}|\\phi(v)-K|,\n\\qquad\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^m\\sum_{j=1}^n |(i+j)-K|.\n$$\n证明对每个在所有边 $uv$ 上满足 $|\\phi(u)-\\phi(v)|\\le 1$ 的函数 $\\phi$，都有 $\\operatorname{disp}(\\phi)\\le D(m,n)$。",
+          "title": "Gupta 的矩形网格离差不等式 (4)",
+          "value": "坐标和函数 $a(i,j)=i+j$ 达到此上界。结合定理 4.1 与命题 4.2，此不等式推出矩形 Miura-ori 翻转图的直径 $\\operatorname{diam}\\operatorname{OFG}(M_{m,n})=D(m,n)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chakshu Gupta"
+        ],
+        "locator": "§4, inequality (4), p. 14. The grid is defined in §2, p. 2, median dispersion before (3), and D(m,n) in Theorem 4.1, both on p. 13.",
+        "path": "README.md",
+        "prior_credit": "Chakshu Gupta proves the two-row case in Proposition 4.3, pp. 14–15, and records finite checks for larger grids on p. 15. TrureTuring proves inequality (4) for all positive rectangles in D5.S3.Combinatorics.Geometry.GuptaMiuraGridDispersion.result.",
+        "revision": "afe3a6d457e35f1a9052833d94d2835223504250",
+        "sha256": "103a3fce676cfbcc8c676d0d822f2d22955e18916d8cdb3ed9f1117937a04977"
+      },
+      "state": "preparing",
+      "target_digest": "f5f61ea52c6f91780a05c565bbae5c2e8ee944e78d2e512664bb057f92280f07"
+    }
+  }
 }
